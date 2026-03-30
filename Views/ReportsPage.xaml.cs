@@ -123,7 +123,10 @@ namespace AthleticsHub.Views
                 Trainers = s.Trainers.Select(t => new TrainerReportItem
                 {
                     TrainerName = t.FullName,
-                    Members = t.Members.OrderBy(m => m.FullName).ToList()
+                    Members = t.Members
+                        .Where(m => m.SportsSectionId == s.Id)
+                        .OrderBy(m => m.FullName)
+                        .ToList()
                 }).ToList()
             }).ToList();
 

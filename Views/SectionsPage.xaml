@@ -22,7 +22,12 @@
                 <StackPanel DockPanel.Dock="Top"
                         Orientation="Horizontal"
                         Margin="0,0,0,12">
-                    <Button Content="Додати"
+                <TextBlock Text="Секції"
+               FontSize="18" FontWeight="Bold"
+               Foreground="{DynamicResource AccentBrush}"
+               VerticalAlignment="Center"
+               Margin="0,0,20,0"/>
+                <Button Content="Додати"
                         Style="{StaticResource PrimaryButton}"
                         Margin="0,0,8,0"
                         Click="BtnAdd_Click"/>

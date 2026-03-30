@@ -23,6 +23,11 @@
             <StackPanel DockPanel.Dock="Top"
             Orientation="Horizontal"
             Margin="0,0,0,12">
+                <TextBlock Text="Учасники"
+               FontSize="18" FontWeight="Bold"
+               Foreground="{DynamicResource AccentBrush}"
+               VerticalAlignment="Center"
+               Margin="0,0,20,0"/>
                 <Button Content="Додати"
             Style="{StaticResource PrimaryButton}"
             Margin="0,0,8,0"
@@ -97,7 +102,7 @@
                             Binding="{Binding FullName}"
                             Width="*"/>
                     <DataGridTextColumn Header="Вік"
-                            Binding="{Binding Age}"
+                            Binding="{Binding Age, Mode=OneWay}"
                             Width="60"/>
                     <DataGridTextColumn Header="Секція"
                             Binding="{Binding SportsSection.Name}"

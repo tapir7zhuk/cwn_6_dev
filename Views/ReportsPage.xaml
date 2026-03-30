@@ -238,7 +238,7 @@
                                                                             <Run Text="- "/>
                                                                             <Run Text="{Binding FullName}"/>
                                                                             <Run Text=" ("/>
-                                                                            <Run Text="{Binding Age}"/>
+                                                                            <Run Text="{Binding Age, Mode=OneWay}"/>
                                                                             <Run Text=" р.)"/>
                                                                             </TextBlock>
                                                                         </DataTemplate>
