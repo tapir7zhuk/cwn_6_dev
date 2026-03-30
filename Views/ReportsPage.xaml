@@ -8,8 +8,257 @@
       d:DesignHeight="450" d:DesignWidth="800"
       Title="ReportsPage"
       Background="{StaticResource BackgroundBrush}">
+  
+        <Grid Margin="20">
 
-    <Grid>
-        
-    </Grid>
-</Page>
+            <TabControl Background="{DynamicResource SurfaceBrush}"
+                    BorderBrush="{DynamicResource BorderBrush}"
+                    Foreground="{DynamicResource TextPrimaryBrush}">
+
+                <!-- ── Таб 1: Топ секцій по учасниках ── -->
+                <TabItem Header="Топ секцій">
+                    <Grid Margin="16">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Grid.Row="0"
+                               Text="Секції з найбільшою кількістю учасників"
+                               FontSize="15" FontWeight="SemiBold"
+                               Foreground="{DynamicResource AccentBrush}"
+                               Margin="0,0,0,12"/>
+
+                        <DataGrid x:Name="TopSectionsGrid"
+                              Grid.Row="1"
+                              Style="{StaticResource MainGrid}">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Секція"
+                                                Binding="{Binding Name}"
+                                                Width="*"/>
+                                <DataGridTextColumn Header="Учасників"
+                                                Binding="{Binding MembersCount}"
+                                                Width="100"/>
+                                <DataGridTextColumn Header="Тренерів"
+                                                Binding="{Binding TrainersCount}"
+                                                Width="100"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </Grid>
+                </TabItem>
+
+                <!-- ── Таб 2: Секції по середньому віку ── -->
+                <TabItem Header="Середній вік">
+                    <Grid Margin="16">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Grid.Row="0"
+                               Text="Секції відсортовані за середнім віком учасників"
+                               FontSize="15" FontWeight="SemiBold"
+                               Foreground="{DynamicResource AccentBrush}"
+                               Margin="0,0,0,12"/>
+
+                        <DataGrid x:Name="AvgAgeGrid"
+                              Grid.Row="1"
+                              Style="{StaticResource MainGrid}">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Секція"
+                                                Binding="{Binding Name}"
+                                                Width="*"/>
+                                <DataGridTextColumn Header="Середній вік"
+                                                Binding="{Binding AvgAge}"
+                                                Width="120"/>
+                                <DataGridTextColumn Header="Учасників"
+                                                Binding="{Binding MembersCount}"
+                                                Width="100"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </Grid>
+                </TabItem>
+
+                <!-- ── Таб 3: 5 нових учасників ── -->
+                <TabItem Header="Нові учасники">
+                    <Grid Margin="16">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Grid.Row="0"
+                               Text="5 останніх доданих учасників"
+                               FontSize="15" FontWeight="SemiBold"
+                               Foreground="{DynamicResource AccentBrush}"
+                               Margin="0,0,0,12"/>
+
+                        <DataGrid x:Name="NewMembersGrid"
+                              Grid.Row="1"
+                              Style="{StaticResource MainGrid}">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="ПІБ"
+                                                Binding="{Binding FullName}"
+                                                Width="*"/>
+                                <DataGridTextColumn Header="Секція"
+                                                Binding="{Binding SportsSection.Name}"
+                                                Width="150"/>
+                                <DataGridTextColumn Header="Тренер"
+                                                Binding="{Binding Trainer.FullName}"
+                                                Width="150"/>
+                                <DataGridTextColumn Header="Дата вступу"
+                                                Binding="{Binding JoinedAt, StringFormat=dd.MM.yyyy}"
+                                                Width="110"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </Grid>
+                </TabItem>
+
+                <!-- ── Таб 4: Загальна статистика ── -->
+                <TabItem Header="Статистика">
+                    <ScrollViewer Margin="16"
+                              VerticalScrollBarVisibility="Auto">
+                        <StackPanel>
+
+                            <TextBlock Text="Загальна статистика"
+                                   FontSize="15" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource AccentBrush}"
+                                   Margin="0,0,0,16"/>
+
+                            <WrapPanel>
+
+                                <Border Style="{StaticResource Card}"
+                                    Margin="0,0,16,16"
+                                    Width="180">
+                                    <StackPanel>
+                                        <TextBlock Text="Учасників"
+                                               Foreground="{DynamicResource TextSecondaryBrush}"
+                                               FontSize="12"/>
+                                        <TextBlock x:Name="StatMembers"
+                                               FontSize="32" FontWeight="Bold"
+                                               Foreground="{DynamicResource AccentBrush}"/>
+                                    </StackPanel>
+                                </Border>
+
+                                <Border Style="{StaticResource Card}"
+                                    Margin="0,0,16,16"
+                                    Width="180">
+                                    <StackPanel>
+                                        <TextBlock Text="Секцій"
+                                               Foreground="{DynamicResource TextSecondaryBrush}"
+                                               FontSize="12"/>
+                                        <TextBlock x:Name="StatSections"
+                                               FontSize="32" FontWeight="Bold"
+                                               Foreground="{DynamicResource AccentBrush}"/>
+                                    </StackPanel>
+                                </Border>
+
+                                <Border Style="{StaticResource Card}"
+                                    Margin="0,0,16,16"
+                                    Width="180">
+                                    <StackPanel>
+                                        <TextBlock Text="Тренерів"
+                                               Foreground="{DynamicResource TextSecondaryBrush}"
+                                               FontSize="12"/>
+                                        <TextBlock x:Name="StatTrainers"
+                                               FontSize="32" FontWeight="Bold"
+                                               Foreground="{DynamicResource AccentBrush}"/>
+                                    </StackPanel>
+                                </Border>
+
+                                <Border Style="{StaticResource Card}"
+                                    Margin="0,0,16,16"
+                                    Width="180">
+                                    <StackPanel>
+                                        <TextBlock Text="Середній вік"
+                                               Foreground="{DynamicResource TextSecondaryBrush}"
+                                               FontSize="12"/>
+                                        <TextBlock x:Name="StatAvgAge"
+                                               FontSize="32" FontWeight="Bold"
+                                               Foreground="{DynamicResource AccentBrush}"/>
+                                    </StackPanel>
+                                </Border>
+
+                            </WrapPanel>
+                        </StackPanel>
+                    </ScrollViewer>
+                </TabItem>
+
+                <!-- ── Таб 5: Звіт ── -->
+                <TabItem Header="Звіт">
+                    <Grid Margin="16">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Grid.Row="0"
+                               Text="Звіт: Секція - Тренер - Учасники"
+                               FontSize="15" FontWeight="SemiBold"
+                               Foreground="{DynamicResource AccentBrush}"
+                               Margin="0,0,0,12"/>
+
+                        <ScrollViewer Grid.Row="1"
+                                  VerticalScrollBarVisibility="Auto">
+                            <ItemsControl x:Name="ReportList">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Style="{StaticResource Card}"
+                                            Margin="0,0,0,16">
+                                            <StackPanel>
+
+                                                <!-- Назва секції -->
+                                                <TextBlock Text="{Binding SectionName}"
+                                                       FontSize="16" FontWeight="Bold"
+                                                       Foreground="{DynamicResource AccentBrush}"
+                                                       Margin="0,0,0,8"/>
+
+                                                <!-- Тренери -->
+                                                <ItemsControl ItemsSource="{Binding Trainers}">
+                                                    <ItemsControl.ItemTemplate>
+                                                        <DataTemplate>
+                                                            <StackPanel Margin="0,0,0,8">
+
+                                                                <!-- Тренер -->
+                                                                <TextBlock FontSize="13"
+                                                                       FontWeight="SemiBold"
+                                                                       Foreground="{DynamicResource TextPrimaryBrush}"
+                                                                       Margin="12,0,0,4">
+                                                                <Run Text="Тренер: "/>
+                                                                <Run Text="{Binding TrainerName}"/>
+                                                                </TextBlock>
+
+                                                                <!-- Учасники тренера -->
+                                                                <ItemsControl ItemsSource="{Binding Members}">
+                                                                    <ItemsControl.ItemTemplate>
+                                                                        <DataTemplate>
+                                                                            <TextBlock Margin="28,2,0,2"
+                                                                                   FontSize="12"
+                                                                                   Foreground="{DynamicResource TextSecondaryBrush}">
+                                                                            <Run Text="- "/>
+                                                                            <Run Text="{Binding FullName}"/>
+                                                                            <Run Text=" ("/>
+                                                                            <Run Text="{Binding Age}"/>
+                                                                            <Run Text=" р.)"/>
+                                                                            </TextBlock>
+                                                                        </DataTemplate>
+                                                                    </ItemsControl.ItemTemplate>
+                                                                </ItemsControl>
+
+                                                            </StackPanel>
+                                                        </DataTemplate>
+                                                    </ItemsControl.ItemTemplate>
+                                                </ItemsControl>
+
+                                            </StackPanel>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </ScrollViewer>
+                    </Grid>
+                </TabItem>
+
+            </TabControl>
+        </Grid>
+    </Page>

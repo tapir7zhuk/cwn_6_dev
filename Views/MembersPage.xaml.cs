@@ -45,6 +45,7 @@ namespace AthleticsHub.Views
                 .ToList();
 
             MembersGrid.ItemsSource = new ObservableCollection<Member>(_allMembers);
+            TxtCount.Text = $"Всього: {_allMembers.Count}";
         }
 
         // ─── Пошук ──────────────────────────────────────────────────────
@@ -62,6 +63,7 @@ namespace AthleticsHub.Views
                 .ToList();
 
             MembersGrid.ItemsSource = new ObservableCollection<Member>(filtered);
+            TxtCount.Text = $"Всього: {filtered.Count}";
         }
 
         // ─── Вибір рядка → інфо панель ──────────────────────────────────
